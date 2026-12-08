@@ -8,7 +8,7 @@ const CATS=[["Non-Veg Mains","chicken",["Half","Full"],["Egg Curry Masala|119/19
 ["Fries","fries",[],["Salted Fries|129","Newyork Fries|139","Peri Peri Cheese Fries|159","Paneer Makhni Fries|189","Bhunna Chicken Keema Fries|199","Butter Chicken Fries|199"]],
 ["Pizza Mania","pizza1",[],["Onion and Tomato Pizza|89","Onion and Capsicum Pizza|89","Onion and Mushroom Pizza|99","Onion and Corn Pizza|99","Onion and Masala Paneer Pizza|129"]],
 ["Loaded Pizzas","loaded",["Regular","Large"],["Double Margherita|129/229","Veggie Loaded Pizza|149/249","All E Verdure|149/249","Arrabiata Pasta Pizza|159/259","Paneer Makhni Nanza|259","Bhunna Chicken Pizza|169/269","Butter Chicken Nanza|269"]]];
-const $=s=>document.querySelector(s),img=n=>`background-image:url(assets/images/${n}.jpg)`,esc=s=>s.replace(/'/g,"&#39;");
+const $=s=>document.querySelector(s),img=n=>`background-image:url(${n}.jpg)`,esc=s=>s.replace(/'/g,"&#39;");
 const ALL=[];CATS.forEach(([c,im,lab,it])=>it.forEach(s=>{const[n,p]=s.split("|"),ps=p.split("/");ALL.push({c,im,n,ps,lab:ps.length>1?lab:[""]})}));
 const cart={};let cur="All";
 const add=(i,k)=>{const it=ALL[i],key=it.n+(it.lab[k]?` (${it.lab[k]})`:"");cart[key]=cart[key]||{p:+it.ps[k],q:0};cart[key].q++;upd()};
